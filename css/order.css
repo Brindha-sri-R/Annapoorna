@@ -1,0 +1,292 @@
+/* ===========================
+   ANNAPOORNA — PLACE ORDER PAGE
+   =========================== */
+
+.order-hero {
+  padding: clamp(56px, 8vw, 108px) clamp(16px, 4vw, 48px) 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--line-soft);
+}
+.order-hero h1 {
+  font-family: var(--display);
+  font-size: clamp(40px, 6vw, 82px);
+  line-height: 1.02;
+  color: #173E2C;
+  margin: 14px 0 16px;
+}
+.order-hero p {
+  color: var(--brown);
+  font-size: 16px;
+  max-width: 600px;
+  line-height: 1.75;
+}
+
+.order-layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px clamp(16px, 4vw, 48px) 96px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .order-layout { grid-template-columns: 1fr; }
+}
+
+/* Left: Customer & Order Form Card */
+.order-form-card {
+  background: var(--panel);
+  border: 1px solid rgba(23, 62, 44, 0.14);
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: 0 14px 36px rgba(23, 62, 44, 0.06);
+}
+.order-form-card h2 {
+  font-family: var(--display);
+  font-size: clamp(26px, 3vw, 34px);
+  color: #173E2C;
+  margin-bottom: 6px;
+}
+.order-form-card__sub {
+  font-size: 14px;
+  color: var(--brown);
+  margin-bottom: 28px;
+}
+
+/* Order Type Selector Pills */
+.order-type-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+@media (max-width: 520px) {
+  .order-type-group { grid-template-columns: 1fr; }
+}
+.order-type-btn {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(23, 62, 44, 0.2);
+  background: #F5EEDC;
+  color: #173E2C;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background var(--ease), border-color var(--ease), color var(--ease);
+}
+.order-type-btn.is-active,
+.order-type-btn:hover {
+  background: #173E2C;
+  border-color: #173E2C;
+  color: #F5EEDC;
+}
+
+.order-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 600px) {
+  .order-form-grid { grid-template-columns: 1fr; }
+}
+.order-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #173E2C;
+}
+.order-form-grid label.full {
+  grid-column: 1 / -1;
+}
+.order-form-grid input,
+.order-form-grid textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(23, 62, 44, 0.22);
+  background: #F5EEDC;
+  color: #173E2C;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.order-form-grid input:focus,
+.order-form-grid textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.order-demo-note {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(197, 161, 91, 0.14);
+  border: 1px solid rgba(197, 161, 91, 0.45);
+  color: #493426;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.order-submit-btn {
+  margin-top: 24px;
+  width: 100%;
+  padding: 16px 28px;
+}
+
+.order-feedback {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9e2a2b;
+  min-height: 20px;
+}
+
+/* Right: Sticky Deep Forest Green Summary Card */
+.order-summary-card {
+  position: sticky;
+  top: 96px;
+  background: #173E2C;
+  color: #F5EEDC;
+  border: 1px solid rgba(197, 161, 91, 0.35);
+  border-radius: 20px;
+  padding: clamp(24px, 3.5vw, 34px);
+  box-shadow: 0 22px 48px rgba(23, 62, 44, 0.2);
+}
+.order-summary-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(245, 238, 220, 0.15);
+  margin-bottom: 18px;
+}
+.order-summary-card__head h2 {
+  font-family: var(--display);
+  font-size: 26px;
+  color: #F5EEDC;
+}
+.order-summary-card__head span {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.order-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.order-item-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(245, 238, 220, 0.1);
+}
+.order-item-row img {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.order-item-row__title {
+  font-family: var(--display);
+  font-size: 16px;
+  color: #F5EEDC;
+}
+.order-item-row__unit {
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--gold);
+}
+.order-item-row__qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.order-qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 161, 91, 0.6);
+  background: transparent;
+  color: #F5EEDC;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+}
+.order-qty-btn:hover {
+  background: var(--gold);
+  color: #173E2C;
+}
+
+.order-empty {
+  text-align: center;
+  padding: 28px 12px;
+  color: rgba(245, 238, 220, 0.78);
+}
+.order-quick-add {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.order-quick-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 161, 91, 0.55);
+  background: rgba(245, 238, 220, 0.08);
+  color: #F5EEDC;
+  font-size: 12px;
+}
+.order-quick-chip:hover {
+  background: var(--gold);
+  color: #173E2C;
+}
+
+.order-totals {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(245, 238, 220, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.order-total-line {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: rgba(245, 238, 220, 0.8);
+}
+.order-total-line--grand {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(245, 238, 220, 0.25);
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 20px;
+  color: #F5EEDC;
+}
+.order-total-line--grand span:last-child {
+  color: var(--gold);
+}

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heritage – Annapoorna | Our Story Since 2000</title>
+  <meta name="description" content="Discover the heritage of Annapoorna – a pure vegetarian restaurant rooted in Tamil tradition, family recipes, and 24 years of authentic cooking in Tiruppur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/transitions.css">
+  <style>
+    /* ── Heritage Page Styles ── */
+    .heritage-hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .heritage-hero__bg {
+      position: absolute;
+      inset: 0;
+      background: url('assests/images/Heritage.jpg') center/cover no-repeat;
+      transform: scale(1.05);
+      transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .heritage-hero__bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(23, 62, 44, 0.96) 0%, rgba(23, 62, 44, 0.58) 50%, rgba(23, 62, 44, 0.25) 100%);
+    }
+    .heritage-hero__content {
+      position: relative;
+      z-index: 1;
+      padding: clamp(40px,6vw,80px) clamp(24px,4vw,56px);
+      max-width: 900px;
+    }
+    .heritage-hero__content .kicker {
+      margin-bottom: 16px;
+    }
+    .heritage-hero__content h1 {
+      font-size: clamp(56px, 9vw, 130px);
+      line-height: 0.92;
+      margin-bottom: 28px;
+      color: #F5EEDC;
+    }
+    .heritage-hero__content p {
+      color: rgba(245, 238, 220, 0.88);
+      font-size: clamp(15px,1.2vw,18px);
+      font-weight: 400;
+      max-width: 600px;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .heritage-scroll-cue {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      animation: bob 2.5s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ── Timeline Section ── */
+    .heritage-timeline {
+      padding: clamp(80px, 10vw, 140px) clamp(24px, 4vw, 56px);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .heritage-timeline h2 {
+      font-size: clamp(44px, 6vw, 96px);
+      line-height: 0.95;
+      margin: 20px 0 64px;
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      padding: 0 32px 64px;
+    }
+    .timeline-item--left {
+      grid-column: 1;
+      text-align: right;
+    }
+    .timeline-item--right {
+      grid-column: 3;
+      text-align: left;
+    }
+    .timeline-dot {
+      grid-column: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 8px;
+    }
+    .timeline-dot span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: block;
+      box-shadow: 0 0 0 4px rgba(216, 173, 87, 0.2);
+    }
+    .timeline-item .year {
+      font-family: var(--display);
+      font-size: clamp(32px, 4vw, 56px);
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .timeline-item h3 {
+      font-size: clamp(20px, 2.2vw, 30px);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+    @media (max-width: 760px) {
+      .timeline {
+        grid-template-columns: 20px 1fr;
+      }
+      .timeline::before {
+        left: 10px;
+      }
+      .timeline-item--left,
+      .timeline-item--right {
+        grid-column: 2;
+        text-align: left;
+        padding: 0 0 48px 24px;
+      }
+      .timeline-dot {
+        grid-column: 1;
+      }
+    }
+
+    /* ── Values Grid ── */
+    .heritage-values {
+      background: var(--panel);
+      padding: clamp(80px, 10vw, 140px) clamp(24px, 4vw, 56px);
+      border-top: 1px solid var(--line-soft);
+    }
+    .heritage-values h2 {
+      font-size: clamp(44px, 6vw, 96px);
+      line-height: 0.95;
+      margin: 20px 0 64px;
+      max-width: 820px;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2px;
+    }
+    .value-card {
+      background: var(--soft-panel);
+      padding: 48px 36px;
+      border: 1px solid var(--line-soft);
+      transition: border-color var(--ease), background var(--ease), transform var(--ease);
+    }
+    .value-card:hover {
+      border-color: rgba(216,173,87,0.4);
+      background: #0f1410;
+      transform: translateY(-4px);
+    }
+    .value-card__num {
+      font-family: var(--display);
+      font-size: 48px;
+      color: var(--gold);
+      font-style: italic;
+      line-height: 1;
+      margin-bottom: 20px;
+      opacity: 0.6;
+    }
+    .value-card h3 {
+      font-size: clamp(20px, 2vw, 26px);
+      margin-bottom: 14px;
+    }
+    .value-card p {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    /* ── Stats Banner ── */
+    .heritage-stats {
+      padding: clamp(60px, 8vw, 100px) clamp(24px, 4vw, 56px);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2px;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .stat-block {
+      padding: 40px;
+      text-align: center;
+      border-right: 1px solid var(--line-soft);
+    }
+    .stat-block:last-child { border-right: 0; }
+    .stat-block strong {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(44px, 6vw, 80px);
+      color: var(--gold);
+      line-height: 1;
+      font-weight: 400;
+    }
+    .stat-block span {
+      display: block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    @media (max-width: 760px) {
+      .heritage-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-block { border-right: 0; }
+    }
+
+    /* ── CTA ── */
+    .heritage-cta {
+      padding: clamp(80px, 10vw, 140px) clamp(24px, 4vw, 56px);
+      text-align: center;
+    }
+    .heritage-cta h2 {
+      font-size: clamp(40px, 6vw, 90px);
+      line-height: 0.96;
+      margin: 20px 0 40px;
+    }
+    .heritage-cta__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="navbar navbar--transparent" aria-label="Primary navigation">
+    <a class="navbar__brand" href="index.html"><span>A</span>Annapoorna</a>
+    <div class="navbar__links">
+      <a href="index.html#features">About</a>
+      <a href="index.html#menu">Menu</a>
+      <a href="heritage.html" class="is-active">Heritage</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#reserve">Reserve</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <a class="navbar__cart" href="index.html">&larr; Back to Home</a>
+      <button type="button" class="navbar__toggle" id="mobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNavDrawer" aria-hidden="true">
+    <button type="button" class="mobile-nav__close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+    <a href="index.html">Home</a>
+    <a href="index.html#features">About</a>
+    <a href="index.html#menu">Menu</a>
+    <a href="heritage.html">Heritage</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#reserve">Reserve</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main id="main-content">
+    <!-- Traditional Kolam Watermarks -->
+    <div class="parambariyam-watermark parambariyam-watermark--left" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M 50 5 L 62 38 L 95 50 L 62 62 L 50 95 L 38 62 L 5 50 L 38 38 Z" />
+        <path d="M 50 20 L 59 41 L 80 50 L 59 59 L 50 80 L 41 59 L 20 50 L 41 41 Z" />
+        <circle cx="50" cy="50" r="4" fill="currentColor"/>
+        <circle cx="50" cy="12" r="2.5" fill="currentColor"/>
+        <circle cx="50" cy="88" r="2.5" fill="currentColor"/>
+        <circle cx="12" cy="50" r="2.5" fill="currentColor"/>
+        <circle cx="88" cy="50" r="2.5" fill="currentColor"/>
+        <circle cx="30" cy="30" r="2.5" fill="currentColor"/>
+        <circle cx="70" cy="30" r="2.5" fill="currentColor"/>
+        <circle cx="30" cy="70" r="2.5" fill="currentColor"/>
+        <circle cx="70" cy="70" r="2.5" fill="currentColor"/>
+        <circle cx="50" cy="50" r="15" />
+      </svg>
+    </div>
+    <div class="parambariyam-watermark parambariyam-watermark--right" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M 50 5 L 62 38 L 95 50 L 62 62 L 50 95 L 38 62 L 5 50 L 38 38 Z" />
+        <path d="M 50 20 L 59 41 L 80 50 L 59 59 L 50 80 L 41 59 L 20 50 L 41 41 Z" />
+        <circle cx="50" cy="50" r="4" fill="currentColor"/>
+        <circle cx="50" cy="12" r="2.5" fill="currentColor"/>
+        <circle cx="50" cy="88" r="2.5" fill="currentColor"/>
+        <circle cx="12" cy="50" r="2.5" fill="currentColor"/>
+        <circle cx="88" cy="50" r="2.5" fill="currentColor"/>
+        <circle cx="30" cy="30" r="2.5" fill="currentColor"/>
+        <circle cx="70" cy="30" r="2.5" fill="currentColor"/>
+        <circle cx="30" cy="70" r="2.5" fill="currentColor"/>
+        <circle cx="70" cy="70" r="2.5" fill="currentColor"/>
+        <circle cx="50" cy="50" r="15" />
+      </svg>
+    </div>
+
+    <!-- HERO -->
+    <section class="heritage-hero">
+      <div class="heritage-hero__bg" id="heritageBg"></div>
+      <div class="heritage-hero__content reveal">
+        <p class="kicker">Our Heritage · Est. 2000</p>
+        <h1 style="position: relative;">Where every<br>meal is a<br>memory.</h1>
+        <div class="kolam-divider" aria-hidden="true" style="margin: 20px 0; justify-content: flex-start; max-width: 80px;">
+          <svg viewBox="0 0 100 100">
+            <path d="M 50 10 L 60 40 L 90 50 L 60 60 L 50 90 L 40 60 L 10 50 L 40 40 Z" />
+            <circle cx="50" cy="50" r="3" fill="var(--gold)"/>
+            <circle cx="50" cy="22" r="2" fill="var(--gold)"/>
+            <circle cx="50" cy="78" r="2" fill="var(--gold)"/>
+            <circle cx="22" cy="50" r="2" fill="var(--gold)"/>
+            <circle cx="78" cy="50" r="2" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <p>From a modest kitchen on Kumaran Road to the heart of Tiruppur — this is the story of Annapoorna.</p>
+        <span class="heritage-scroll-cue">↓ Scroll to discover</span>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="heritage-stats">
+      <div class="stat-block reveal">
+        <strong>24</strong>
+        <span>Years of tradition</span>
+      </div>
+      <div class="stat-block reveal">
+        <strong>100%</strong>
+        <span>Pure vegetarian</span>
+      </div>
+      <div class="stat-block reveal">
+        <strong>Dawn</strong>
+        <span>Fresh-ground masalas</span>
+      </div>
+      <div class="stat-block reveal">
+        <strong>∞</strong>
+        <span>Banana leaves served</span>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="heritage-timeline">
+      <p class="kicker reveal">A Living History</p>
+      <h2 class="reveal" style="position: relative;">Decades of<br>devotion.</h2>
+      <div class="kolam-divider" aria-hidden="true" style="margin: 20px 0; justify-content: flex-start; max-width: 80px;">
+        <svg viewBox="0 0 100 100">
+          <path d="M 50 10 L 60 40 L 90 50 L 60 60 L 50 90 L 40 60 L 10 50 L 40 40 Z" />
+          <circle cx="50" cy="50" r="3" fill="var(--gold)"/>
+          <circle cx="50" cy="22" r="2" fill="var(--gold)"/>
+          <circle cx="50" cy="78" r="2" fill="var(--gold)"/>
+          <circle cx="22" cy="50" r="2" fill="var(--gold)"/>
+          <circle cx="78" cy="50" r="2" fill="var(--gold)"/>
+        </svg>
+      </div>
+      <div class="timeline">
+        <!-- 2000 -->
+        <div class="timeline-item timeline-item--left reveal">
+          <div class="year">2000</div>
+          <h3>The First Flame</h3>
+          <p>Annapoorna opens its doors on Kumaran Road. A single clay stove, a handful of recipes passed down by a grandmother, and the unwavering belief that vegetarian food could be extraordinary.</p>
+        </div>
+        <div class="timeline-dot"><span></span></div>
+        <div></div>
+
+        <!-- 2005 -->
+        <div></div>
+        <div class="timeline-dot"><span></span></div>
+        <div class="timeline-item timeline-item--right reveal">
+          <div class="year">2005</div>
+          <h3>Banana Leaf Service Begins</h3>
+          <p>We introduce the traditional banana-leaf thali service for lunch. The concept is simple — serve the way Tamil Nadu has for centuries. The response is overwhelming.</p>
+        </div>
+
+        <!-- 2010 -->
+        <div class="timeline-item timeline-item--left reveal">
+          <div class="year">2010</div>
+          <h3>Chettinad Specialities</h3>
+          <p>Our kitchen expands to include the fiery, aromatic cuisine of Chettinad — kara kuzhambu, urundai kuzhambu, and a thali that tells the story of a region in every bite.</p>
+        </div>
+        <div class="timeline-dot"><span></span></div>
+        <div></div>
+
+        <!-- 2015 -->
+        <div></div>
+        <div class="timeline-dot"><span></span></div>
+        <div class="timeline-item timeline-item--right reveal">
+          <div class="year">2015</div>
+          <h3>Cast Iron & Clay Revival</h3>
+          <p>We return to traditional cookware — cast iron kadais and clay pots — for every dish that calls for it. The difference in flavour is immediate, undeniable.</p>
+        </div>
+
+        <!-- 2024 -->
+        <div class="timeline-item timeline-item--left reveal">
+          <div class="year">2024</div>
+          <h3>24 Years & Still Counting</h3>
+          <p>Two and a half decades of feeding Tiruppur with honest, pure, hand-crafted food. The same recipes. The same stove. The same devotion — now served to a new generation.</p>
+        </div>
+        <div class="timeline-dot"><span></span></div>
+        <div></div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="heritage-values">
+      <p class="kicker reveal">Our Principles</p>
+      <h2 class="reveal">The vows that<br>guide our kitchen.</h2>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="value-card__num">I</div>
+          <h3>Pure Vegetarian. Always.</h3>
+          <p>Our kitchen has never plated meat, and never will. Every dish, every drop of ghee — purely vegetarian, certified and uncompromised.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-card__num">II</div>
+          <h3>Hand-ground at Dawn</h3>
+          <p>Masalas are dry-roasted and hand-ground before sunrise. Nothing is taken from yesterday. Freshness is not an option — it is the rule.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-card__num">III</div>
+          <h3>Clay & Cast Iron</h3>
+          <p>Traditional clay pots and cast iron kadais preserve the authentic flavour that modern cookware simply cannot replicate.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-card__num">IV</div>
+          <h3>Served on Banana Leaf</h3>
+          <p>For festivals, weekdays, weddings — the banana leaf is the plate, the table, the tradition. It adds flavour and is completely biodegradable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="heritage-cta">
+      <p class="kicker reveal">Come & Experience</p>
+      <h2 class="reveal">Taste 24 years<br>of tradition.</h2>
+      <div class="heritage-cta__actions">
+        <a class="button button--round" href="index.html#menu">View Our Menu</a>
+        <a class="button" href="index.html#reserve">Reserve a Table</a>
+        <a class="button" href="contact.html">Contact Us</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/919366666696?text=Hello%20Annapoorna%2C%20I%20would%20like%20to%20know%20more%20about%20your%20heritage%20and%20menu."
+     target="_blank" rel="noopener noreferrer"
+     class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Parallax on heritage hero bg
+    const hBg = document.getElementById('heritageBg');
+    if (hBg) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        hBg.style.transform = `scale(1.05) translateY(${y * 0.25}px)`;
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>

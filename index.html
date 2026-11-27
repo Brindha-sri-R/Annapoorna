@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annapoorna | Pure Vegetarian Restaurant in Tiruppur</title>
+  <meta name="description" content="Annapoorna is a pure vegetarian restaurant in Tiruppur serving South Indian tiffin, banana leaf meals, filter coffee, sweets, and homestyle classics.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/transitions.css">
+</head>
+<body class="home-redesign">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="topbar__group">
+      <a href="tel:+919366666696">+91-93666-66696</a>
+      <span>15, Kumaran Road, Tiruppur</span>
+    </div>
+    <div class="topbar__group">
+      <span>Open Daily &middot; 07:00 &ndash; 22:30</span>
+      <span>100% Pure Vegetarian</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar" aria-label="Primary navigation">
+    <a class="navbar__brand" href="#home"><span>A</span>Annapoorna</a>
+    <div class="navbar__links">
+      <a href="#home">Home</a>
+      <a href="#categories">Menus</a>
+      <a href="#features">About</a>
+      <a href="#menu">Specials</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Testimonials</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a class="navbar__cart" href="#" id="cartToggle" aria-label="View cart">Cart (<span id="cartCount">0</span>)</a>
+      <a class="navbar__cta" href="#reserve">Book a Table</a>
+      <button type="button" class="navbar__toggle" id="mobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNavDrawer" aria-hidden="true">
+    <button type="button" class="mobile-nav__close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+    <a href="#home">Home</a>
+    <a href="#categories">Menus</a>
+    <a href="#features">About</a>
+    <a href="#menu">Specials</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Testimonials</a>
+    <a href="#reserve">Book a Table</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. Rounded Cinematic Hero Card -->
+    <section class="hero-wrap" id="home">
+      <div class="hero-card">
+        <img src="assests/images/hero-bg-premium.png" alt="Traditional South Indian vegetarian feast at Annapoorna" class="hero-card__img">
+        <div class="hero-card__overlay"></div>
+        <div class="hero-card__content reveal">
+          <div class="hero-card__badge">Pure Vegetarian &middot; Tiruppur</div>
+          <h1>Flavor That Feels<br>Like Home.</h1>
+          <p>Freshly stone-ground spices, slow-decoction filter coffee, and authentic South Indian vegetarian meals plated with timeless hospitality.</p>
+          <div class="hero-card__actions">
+            <a class="btn-gold" href="#reserve">Book a Table</a>
+            <a class="btn-outline-cream" href="#menu">Explore Menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Our Meal Menus — Circular Category Strip -->
+    <section class="cat-strip" id="categories">
+      <h2 class="section-title-center reveal">Our Meal Menus</h2>
+      <p class="section-sub-center reveal">Choose a category to jump straight to our freshly prepared kitchen specialties.</p>
+      <div class="cat-strip__grid reveal-group">
+        <button type="button" class="cat-pill is-active reveal" data-filter="all">
+          <div class="cat-pill__ring"><img src="assests/images/Banana Leaf Meals.webp" alt="All Dishes"></div>
+          <span>All Dishes</span>
+        </button>
+        <button type="button" class="cat-pill reveal" data-filter="tiffin">
+          <div class="cat-pill__ring"><img src="assests/images/Masal Dosa.webp" alt="Tiffin"></div>
+          <span>Tiffin</span>
+        </button>
+        <button type="button" class="cat-pill reveal" data-filter="meals">
+          <div class="cat-pill__ring"><img src="assests/images/Curd Rice.webp" alt="Meals"></div>
+          <span>Meals</span>
+        </button>
+        <button type="button" class="cat-pill reveal" data-filter="chettinad">
+          <div class="cat-pill__ring"><img src="assests/images/chettinadu thali.webp" alt="Chettinad"></div>
+          <span>Chettinad</span>
+        </button>
+        <button type="button" class="cat-pill reveal" data-filter="sweets">
+          <div class="cat-pill__ring"><img src="assests/images/Mysore Pak.webp" alt="Sweets"></div>
+          <span>Sweets</span>
+        </button>
+        <button type="button" class="cat-pill reveal" data-filter="beverages">
+          <div class="cat-pill__ring"><img src="assests/images/Filter Coffee.webp" alt="Beverages"></div>
+          <span>Beverages</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Why Choose Us — Split + 3-Photo Collage + Stamp -->
+    <section class="why-section" id="features">
+      <div class="why-section__content reveal">
+        <h2 class="why-section__heading">Why Choose<span>Annapoorna</span></h2>
+        <p class="why-section__lead">Every plate reflects quiet devotion to traditional South Indian cooking. From stone-ground morning batters to banana leaf lunches and brass-davara filter coffee, we honor every ingredient without shortcuts.</p>
+        <p class="why-section__sub">Fresh Ingredients, Always</p>
+        <div class="why-checks">
+          <div class="why-check"><span class="why-check__icon">&#10003;</span> 100% Pure Vegetarian</div>
+          <div class="why-check"><span class="why-check__icon">&#10003;</span> Stone-Ground Daily</div>
+          <div class="why-check"><span class="why-check__icon">&#10003;</span> Banana Leaf Service</div>
+          <div class="why-check"><span class="why-check__icon">&#10003;</span> Authentic Recipes</div>
+        </div>
+        <a href="heritage.html" class="btn-gold">Know More</a>
+      </div>
+
+      <div class="why-collage reveal">
+        <div class="why-collage__tall">
+          <img src="assests/images/Heritage.jpg" alt="Traditional vegetarian hospitality at Annapoorna" loading="lazy">
+        </div>
+        <div class="why-collage__stack">
+          <div class="why-collage__small">
+            <img src="assests/images/gallery-ambiance.jpg" alt="Annapoorna dining hall" loading="lazy">
+          </div>
+          <div class="why-collage__small">
+            <img src="assests/images/gallery-kitchen.jpg" alt="Annapoorna kitchen preparation" loading="lazy">
+          </div>
+        </div>
+        <div class="why-stamp" aria-hidden="true">Pure Veg<br>Tradition</div>
+      </div>
+    </section>
+
+    <!-- 4. Chef's Special Picks — Deep Forest Green Band -->
+    <section class="specials-band" id="menu">
+      <div class="specials-band__inner">
+        <h2 class="specials-band__title reveal">Chef's Special Picks</h2>
+
+        <div class="menu-filters reveal" role="tablist" aria-label="Filter menu by category">
+          <button class="menu-filter is-active" data-filter="all" type="button">All Meals</button>
+          <button class="menu-filter" data-filter="tiffin" type="button">Tiffin</button>
+          <button class="menu-filter" data-filter="meals" type="button">Meals</button>
+          <button class="menu-filter" data-filter="chettinad" type="button">Chettinad</button>
+          <button class="menu-filter" data-filter="sweets" type="button">Sweets</button>
+          <button class="menu-filter" data-filter="beverages" type="button">Beverages</button>
+        </div>
+
+        <div class="specials-grid" id="menuList">
+          <article class="special-card menu-item is-active reveal" data-category="tiffin" data-image="masala-dosa" data-dish-id="masala-dosa" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Masal Dosa.webp" alt="Masala Dosa" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Masala Dosa</h3>
+              <p class="special-card__desc">Crisp fermented rice crepe with spiced potato masala, coconut chutney, and sambar.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;95</span>
+                <button type="button" class="special-card__add" aria-label="Add Masala Dosa">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item reveal" data-category="tiffin" data-image="ghee-podi-dosa" data-dish-id="ghee-podi-dosa" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Ghee Podi Dosa.webp" alt="Ghee Podi Dosa" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Ghee Podi Dosa</h3>
+              <p class="special-card__desc">Slow-roasted golden dosa brushed with cow ghee and toasted lentil gunpowder.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;110</span>
+                <button type="button" class="special-card__add" aria-label="Add Ghee Podi Dosa">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item reveal" data-category="tiffin" data-image="idli-sambar" data-dish-id="idli-sambar" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Idli Sambar.webp" alt="Idli Sambar" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Idli Sambar</h3>
+              <p class="special-card__desc">Soft steamed rice cakes served with drumstick sambar and three fresh chutneys.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;65</span>
+                <button type="button" class="special-card__add" aria-label="Add Idli Sambar">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item reveal" data-category="tiffin" data-image="medu-vada" data-dish-id="medu-vada" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Medu Vada.webp" alt="Medu Vada" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Medu Vada</h3>
+              <p class="special-card__desc">Crisp urad dal doughnuts seasoned with black pepper, curry leaves, and ginger.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;60</span>
+                <button type="button" class="special-card__add" aria-label="Add Medu Vada">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item reveal" data-category="tiffin" data-image="ven-pongal" data-dish-id="ven-pongal" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Ven Pongal.webp" alt="Ven Pongal" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Ven Pongal</h3>
+              <p class="special-card__desc">Comforting rice and moong dal simmered with cashews, cumin, and melted ghee.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;85</span>
+                <button type="button" class="special-card__add" aria-label="Add Ven Pongal">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item reveal" data-category="meals" data-image="banana-leaf-meals" data-dish-id="banana-leaf-meals" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Banana Leaf Meals.webp" alt="Banana Leaf Meals" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Banana Leaf Meals</h3>
+              <p class="special-card__desc">Full traditional lunch with rice, sambar, rasam, kootu, poriyal, appalam, curd, and sweet.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;160</span>
+                <button type="button" class="special-card__add" aria-label="Add Banana Leaf Meals">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item reveal" data-category="chettinad" data-image="chettinad-thali" data-dish-id="chettinad-thali" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/chettinadu thali.webp" alt="Chettinad Thali" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Chettinad Thali</h3>
+              <p class="special-card__desc">Aromatic Chettinad feast with kara kuzhambu, chickpea curry, spiced rice, and rasam.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;210</span>
+                <button type="button" class="special-card__add" aria-label="Add Chettinad Thali">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item reveal" data-category="beverages" data-image="filter-coffee" data-dish-id="filter-coffee" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Filter Coffee.webp" alt="Filter Coffee" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Filter Coffee</h3>
+              <p class="special-card__desc">Slow-dripped peaberry decoction frothed with farm milk in brass davara tumbler.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;45</span>
+                <button type="button" class="special-card__add" aria-label="Add Filter Coffee">+</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Extended Recipes -->
+          <article class="special-card menu-item menu-item--extended reveal" data-category="meals" data-image="curd-rice" data-dish-id="curd-rice" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Curd Rice.webp" alt="Curd Rice" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Curd Rice</h3>
+              <p class="special-card__desc">Cooling yogurt rice tempered with mustard, ginger, green chilli, and pomegranate.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;75</span>
+                <button type="button" class="special-card__add" aria-label="Add Curd Rice">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item menu-item--extended reveal" data-category="chettinad" data-image="kara-kuzhambu" data-dish-id="kara-kuzhambu" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Karakulambu.webp" alt="Kara Kuzhambu" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Kara Kuzhambu</h3>
+              <p class="special-card__desc">Tangy tamarind and roasted-spice curry simmered in earthen pots with sesame oil.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;130</span>
+                <button type="button" class="special-card__add" aria-label="Add Kara Kuzhambu">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item menu-item--extended reveal" data-category="chettinad" data-image="urundai-kuzhambu" data-dish-id="urundai-kuzhambu" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Urundai kulambu.webp" alt="Paruppu Urundai Kuzhambu" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Paruppu Urundai Kuzhambu</h3>
+              <p class="special-card__desc">Steamed spiced lentil dumplings poached in a rich coconut and tamarind gravy.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;145</span>
+                <button type="button" class="special-card__add" aria-label="Add Paruppu Urundai Kuzhambu">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item menu-item--extended reveal" data-category="sweets" data-image="semiya-payasam" data-dish-id="semiya-payasam" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Semiya Payasam.webp" alt="Semiya Payasam" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Semiya Payasam</h3>
+              <p class="special-card__desc">Silky milk vermicelli pudding scented with green cardamom, saffron, and cashews.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;65</span>
+                <button type="button" class="special-card__add" aria-label="Add Semiya Payasam">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item menu-item--extended reveal" data-category="sweets" data-image="mysore-pak" data-dish-id="mysore-pak" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Mysore Pak.webp" alt="Mysore Pak" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Mysore Pak</h3>
+              <p class="special-card__desc">Melt-in-the-mouth gram flour and pure ghee fudge crafted fresh every morning.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;80</span>
+                <button type="button" class="special-card__add" aria-label="Add Mysore Pak">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item menu-item--extended reveal" data-category="beverages" data-image="masala-chai" data-dish-id="masala-chai" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/masala chai.webp" alt="Masala Chai" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Masala Chai</h3>
+              <p class="special-card__desc">Assam tea simmered with crushed ginger, cardamom, cinnamon, and farm milk.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;40</span>
+                <button type="button" class="special-card__add" aria-label="Add Masala Chai">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item menu-item--extended reveal" data-category="beverages" data-image="spiced-buttermilk" data-dish-id="spiced-buttermilk" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Spiced Buttermilk.webp" alt="Spiced Buttermilk" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Spiced Buttermilk</h3>
+              <p class="special-card__desc">Chilled hand-churned buttermilk infused with curry leaves, coriander, and hing.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;35</span>
+                <button type="button" class="special-card__add" aria-label="Add Spiced Buttermilk">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="special-card menu-item menu-item--extended reveal" data-category="meals" data-image="banana-leaf-meals" data-dish-id="navratna-kurma" tabindex="0" role="button">
+            <div class="special-card__img"><img src="assests/images/Banana Leaf Meals.webp" alt="Navratna Kurma" loading="lazy"></div>
+            <div class="special-card__body">
+              <h3 class="special-card__title">Navratna Kurma</h3>
+              <p class="special-card__desc">Nine seasonal vegetables and paneer simmered in a rich cashew-saffron gravy.</p>
+              <div class="special-card__footer">
+                <span class="special-card__price">&#8377;185</span>
+                <button type="button" class="special-card__add" aria-label="Add Navratna Kurma">+</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="menu-actions reveal" style="margin-top: 40px; display: flex; justify-content: center;">
+          <button type="button" id="showMoreRecipesBtn" class="btn-gold">Show More Recipes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Our Happy Customers — 3-Card Editorial Row -->
+    <section class="reviews-band" id="reviews">
+      <h2 class="section-title-center reveal">Our Happy Customers</h2>
+      <p class="section-sub-center reveal">Words shared by families and travelers who dine at our leaves.</p>
+      <div class="reviews-cards-3 reveal-group">
+        <article class="review-card reveal">
+          <div>
+            <div class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="review-card__quote">"The Ghee Podi Dosa here is unforgettable. The gunpowder masala is roasted to perfection, and the filter coffee tastes just like home."</blockquote>
+          </div>
+          <div class="review-card__author">
+            <strong>Anand Krishnan</strong>
+            <span>Tiruppur</span>
+          </div>
+        </article>
+
+        <article class="review-card review-card--featured reveal">
+          <div>
+            <div class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="review-card__quote">"Serving meals on a fresh banana leaf elevates every flavor. The sambar has that authentic slow-simmered depth and warm hospitality."</blockquote>
+          </div>
+          <div class="review-card__author">
+            <strong>Meenakshi Sundaram</strong>
+            <span>Coimbatore</span>
+          </div>
+        </article>
+
+        <article class="review-card reveal">
+          <div>
+            <div class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="review-card__quote">"Serene ambience, attentive staff, and crisp morning tiffin. The Mysore Pak melted on the tongue. Easily our favorite stop in town."</blockquote>
+          </div>
+          <div class="review-card__author">
+            <strong>David Miller</strong>
+            <span>Travel Writer</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Our Dish Gallery — Bento Mosaic -->
+    <section class="bento-gallery" id="gallery">
+      <h2 class="section-title-center reveal">Our Dish Gallery</h2>
+      <p class="section-sub-center reveal">Click any photograph to inspect it in full detail.</p>
+      <div class="bento-gallery__grid reveal-group">
+        <figure class="gallery-card reveal" tabindex="0" role="button" data-img="assests/images/Banana Leaf Meals.webp" data-caption="Traditional Banana Leaf Meals">
+          <img src="assests/images/Banana Leaf Meals.webp" alt="Traditional Banana Leaf Meals" loading="lazy">
+          <figcaption class="gallery-card__caption"><span>Signature Spread</span><h3>Banana Leaf Meals</h3></figcaption>
+        </figure>
+        <figure class="gallery-card reveal" tabindex="0" role="button" data-img="assests/images/Ghee Podi Dosa.webp" data-caption="Crisp Ghee Podi Dosa">
+          <img src="assests/images/Ghee Podi Dosa.webp" alt="Crisp Ghee Podi Dosa" loading="lazy">
+          <figcaption class="gallery-card__caption"><span>Morning Tiffin</span><h3>Ghee Podi Dosa</h3></figcaption>
+        </figure>
+        <figure class="gallery-card reveal" tabindex="0" role="button" data-img="assests/images/chettinadu thali.webp" data-caption="Chettinad Feast Thali">
+          <img src="assests/images/chettinadu thali.webp" alt="Chettinad Feast Thali" loading="lazy">
+          <figcaption class="gallery-card__caption"><span>Heritage Feast</span><h3>Chettinad Thali</h3></figcaption>
+        </figure>
+        <figure class="gallery-card reveal" tabindex="0" role="button" data-img="assests/images/Filter Coffee.webp" data-caption="Brass Davara Filter Coffee">
+          <img src="assests/images/Filter Coffee.webp" alt="Brass Davara Filter Coffee" loading="lazy">
+          <figcaption class="gallery-card__caption"><span>Slow Decoction</span><h3>Filter Coffee</h3></figcaption>
+        </figure>
+        <figure class="gallery-card reveal" tabindex="0" role="button" data-img="assests/images/gallery-ambiance.jpg" data-caption="Serene Dining Hall">
+          <img src="assests/images/gallery-ambiance.jpg" alt="Annapoorna dining hall" loading="lazy">
+          <figcaption class="gallery-card__caption"><span>Hospitality</span><h3>Dining Hall</h3></figcaption>
+        </figure>
+        <figure class="gallery-card reveal" tabindex="0" role="button" data-img="assests/images/Mysore Pak.webp" data-caption="Fresh Ghee Mysore Pak">
+          <img src="assests/images/Mysore Pak.webp" alt="Fresh Ghee Mysore Pak" loading="lazy">
+          <figcaption class="gallery-card__caption"><span>Traditional Sweet</span><h3>Mysore Pak</h3></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+      <div class="lightbox__content">
+        <button type="button" class="lightbox__close" id="closeLightbox" aria-label="Close image preview">&times;</button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">&larr;</button>
+        <img src="" alt="" class="lightbox__img" id="lightboxImg">
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&rarr;</button>
+        <div class="lightbox__meta">
+          <p class="lightbox__caption" id="lightboxCaption"></p>
+          <span class="lightbox__counter" id="lightboxCounter">1 / 6</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Are You Hungry? Pre-Footer Banner -->
+    <section class="hungry-wrap reveal">
+      <div class="hungry-banner">
+        <div class="hungry-float hungry-float--tl"><img src="assests/images/Masal Dosa.webp" alt="" loading="lazy"></div>
+        <div class="hungry-float hungry-float--tr"><img src="assests/images/Idli Sambar.webp" alt="" loading="lazy"></div>
+        <div class="hungry-float hungry-float--bl"><img src="assests/images/Medu Vada.webp" alt="" loading="lazy"></div>
+        <div class="hungry-float hungry-float--br"><img src="assests/images/Filter Coffee.webp" alt="" loading="lazy"></div>
+        <h2>Are You Hungry?<br>We're Ready.</h2>
+        <p>Book a table for your family or explore our freshly prepared South Indian vegetarian dishes right now.</p>
+        <div class="hungry-banner__actions">
+          <a href="#reserve" class="btn-gold">Book a Table</a>
+          <a href="#menu" class="button button--round">Explore Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="reserve section" id="reserve">
+      <div class="reserve__inner">
+        <div class="reserve__intro reveal">
+          <p class="kicker">Reservations</p>
+          <h2>A Table Awaits You.</h2>
+          <p class="reserve__lead">Join us for morning tiffin, a traditional banana leaf lunch, or an unhurried family dinner in the heart of Tiruppur.</p>
+          <div class="reserve__rule" aria-hidden="true"></div>
+          <div class="reserve__info-grid">
+            <div>
+              <span>Hours</span>
+              <strong>Every Day &middot; 07:00 &ndash; 22:30</strong>
+            </div>
+            <div>
+              <span>Direct Line</span>
+              <strong><a href="tel:+919366666696">+91-93666-66696</a></strong>
+            </div>
+          </div>
+          <ul class="reserve__guidelines">
+            <li>Tables held for 15 minutes past reservation time.</li>
+            <li>Parties over 8 &ndash; please call us directly.</li>
+            <li>Weekend banana leaf lunches fill quickly.</li>
+          </ul>
+        </div>
+
+        <div class="reserve__card reveal">
+          <form class="form reserve__form" novalidate>
+            <label>Full Name *<input type="text" name="name" required placeholder="e.g. Anand Krishnan"></label>
+            <label>Phone Number *<input type="tel" name="phone" required placeholder="+91 98765 43210"></label>
+            <label>Email Address<input type="email" name="email" placeholder="you@example.com"></label>
+            <label>Number of Guests *<input type="number" name="guests" min="1" max="20" value="2" required></label>
+            <label>Reservation Date *<input type="date" name="date" required></label>
+            <label>Reservation Time *
+              <select name="time" required>
+                <option value="12:30">12:30 PM (Lunch)</option>
+                <option value="13:30">01:30 PM (Lunch)</option>
+                <option value="19:30" selected>07:30 PM (Dinner)</option>
+                <option value="20:30">08:30 PM (Dinner)</option>
+              </select>
+            </label>
+            <label class="form__wide">Special Requests<textarea name="requests" rows="3" placeholder="Dietary preferences, seating notes, or family celebrations..."></textarea></label>
+            <p class="reserve__feedback form__wide" id="reserveFeedback" role="alert"></p>
+            <button class="reserve__submit form__wide" type="submit">Book My Table</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Oversized Brand Footer -->
+  <footer class="mega-footer" id="contact">
+    <div class="mega-footer__top">
+      <div>
+        <a class="footer__logo" href="#home"><span>A</span>Annapoorna</a>
+        <p class="footer__tagline">Pure vegetarian South Indian dining in the heart of Tiruppur.</p>
+        <div class="mega-footer__links">
+          <a href="#home">Home</a>
+          <a href="#menu">Menu</a>
+          <a href="heritage.html">Heritage</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#reserve">Reserve</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Visit Us</p>
+        <address class="footer__address">
+          Tirupur Sree Annapoorna<br>
+          15, Kumaran Road,<br>
+          Opposite Railway Station,<br>
+          Khaderpet, Tiruppur, TN 641601
+        </address>
+      </div>
+      <div>
+        <p class="kicker">Hours &amp; Phone</p>
+        <p class="footer__hours">Every day &middot; <strong>07:00 &ndash; 22:30</strong></p>
+        <p class="footer__phone"><a href="tel:+919366666696">+91-93666-66696</a></p>
+        <p style="margin-top: 12px;"><a href="https://wa.me/919366666696?text=Hello%20Annapoorna%2C%20I%20would%20like%20to%20enquire%20about%20a%20table." target="_blank" rel="noopener noreferrer" class="map-open-btn">Chat on WhatsApp &rarr;</a></p>
+      </div>
+      <div>
+        <p class="kicker">Location</p>
+        <div class="map-embed-wrapper">
+          <iframe
+            src="https://maps.google.com/maps?q=Tirupur+Sree+Annapoorna,+15+Kumaran+Road,+Khaderpet,+Tiruppur,+Tamil+Nadu+641601&output=embed&z=16"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Annapoorna Restaurant location on Google Maps">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="mega-footer__wordmark" aria-hidden="true">ANNAPOORNA</div>
+
+    <div class="mega-footer__copy">
+      <p>&copy; 2026 Tirupur Sree Annapoorna. Pure Vegetarian.</p>
+      <a href="#home" class="footer__top-link">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawerOverlay" class="cart-drawer-overlay"></div>
+  <div id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2>Your Leaf</h2>
+      <button type="button" id="closeCart" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-drawer__body">
+      <div id="cartEmptyMessage" class="cart-drawer__empty">
+        <p>Your banana leaf is currently empty.</p>
+        <a href="#menu" class="button button--round" id="startAdding">Add some delicacies</a>
+      </div>
+      <div id="cartItemsList" class="cart-drawer__items"></div>
+    </div>
+    <div class="cart-drawer__footer" id="cartFooter" style="display: none;">
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">&#8377;0</span>
+      </div>
+      <button type="button" id="checkoutBtn" class="button button--round checkout-btn">Place Order</button>
+    </div>
+  </div>
+
+  <!-- Checkout Success Modal -->
+  <div id="checkoutSuccessModal" class="modal" aria-hidden="true">
+    <div class="modal__overlay" id="checkoutSuccessOverlay"></div>
+    <div class="modal__content">
+      <div class="modal__icon">&#10003;</div>
+      <p class="kicker">Order Confirmed</p>
+      <h2>We are preparing your feast.</h2>
+      <p>Your food is being cooked fresh with devotion.</p>
+      <div class="modal__summary" id="orderSummaryDetails"></div>
+      <button type="button" class="button button--round close-modal-btn" id="closeCheckoutModal">Enjoy your meal</button>
+    </div>
+  </div>
+
+  <!-- Reservation Success Modal -->
+  <div id="bookingSuccessModal" class="modal" aria-hidden="true">
+    <div class="modal__overlay" id="bookingSuccessOverlay"></div>
+    <div class="modal__content">
+      <div class="modal__icon">&#10003;</div>
+      <p class="kicker">Table Reserved</p>
+      <h2>Your leaf is waiting.</h2>
+      <p>We look forward to hosting you at Tirupur Sree Annapoorna.</p>
+      <div class="modal__details" id="bookingSummaryDetails"></div>
+      <button type="button" class="button button--round close-modal-btn" id="closeBookingModal">See you soon</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

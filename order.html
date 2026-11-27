@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Order | Annapoorna</title>
+  <meta name="description" content="Complete your vegetarian food order from Tirupur Sree Annapoorna for dine-in, takeaway, or local delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/order.css">
+  <link rel="stylesheet" href="css/transitions.css">
+</head>
+<body class="home-redesign">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="topbar">
+    <div class="topbar__group">
+      <a href="tel:+919366666696">+91-93666-66696</a>
+      <span>15, Kumaran Road, Tiruppur</span>
+    </div>
+    <div class="topbar__group">
+      <span>Open Daily &middot; 07:00 &ndash; 22:30</span>
+      <span>100% Pure Vegetarian</span>
+    </div>
+  </div>
+
+  <nav class="navbar" aria-label="Primary navigation">
+    <a class="navbar__brand" href="index.html"><span>A</span>Annapoorna</a>
+    <div class="navbar__links">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#categories">Menus</a>
+      <a href="index.html#menu">Specials</a>
+      <a href="heritage.html">Heritage</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a class="navbar__cart" href="index.html#menu">&larr; Back to Menu</a>
+      <button type="button" class="navbar__toggle" id="mobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNavDrawer" aria-hidden="true">
+    <button type="button" class="mobile-nav__close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+    <a href="index.html">Home</a>
+    <a href="index.html#menu">Specials</a>
+    <a href="heritage.html">Heritage</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main id="main-content">
+    <section class="order-hero">
+      <p class="kicker">Kitchen Ticket</p>
+      <h1>Place Your Order.</h1>
+      <p>Review your selected dishes, choose dine-in or takeaway, and send your ticket straight to our kitchen in Tiruppur.</p>
+    </section>
+
+    <section class="order-layout">
+      <!-- Left: Customer & Fulfillment Form -->
+      <div class="order-form-card">
+        <h2>Guest &amp; Order Details</h2>
+        <p class="order-form-card__sub">Choose how you would like your meal prepared.</p>
+
+        <div class="order-type-group" role="radiogroup" aria-label="Order type">
+          <button type="button" class="order-type-btn is-active" data-order-type="takeaway">Takeaway</button>
+          <button type="button" class="order-type-btn" data-order-type="dine-in">Dine-In</button>
+          <button type="button" class="order-type-btn" data-order-type="delivery">Local Delivery</button>
+        </div>
+
+        <form id="placeOrderForm">
+          <div class="order-form-grid">
+            <label>
+              Full Name *
+              <input type="text" name="customerName" required placeholder="e.g. Karthik Sundaram">
+            </label>
+            <label>
+              Phone Number *
+              <input type="tel" name="phone" required placeholder="+91 98765 43210">
+            </label>
+            <label>
+              Email Address
+              <input type="email" name="email" placeholder="you@example.com">
+            </label>
+            <label>
+              <span id="addressLabel">Pickup Time / Notes</span>
+              <input type="text" name="addressOrTable" id="addressInput" placeholder="e.g. Ready in 20 mins">
+            </label>
+            <label class="full">
+              Special Kitchen Instructions
+              <textarea name="notes" rows="3" placeholder="Less spice, extra sambar, no onion/garlic, etc."></textarea>
+            </label>
+          </div>
+
+          <div class="order-demo-note">
+            <strong>Pay at Counter / Upon Delivery:</strong> No online card payment is charged here. Submitting sends your order ticket directly to our backend for kitchen confirmation.
+          </div>
+
+          <p class="order-feedback" id="orderFeedback" role="alert"></p>
+
+          <button type="submit" class="btn-gold order-submit-btn" id="confirmOrderBtn">Confirm Order</button>
+        </form>
+      </div>
+
+      <!-- Right: Sticky Order Summary -->
+      <aside class="order-summary-card" aria-label="Order summary">
+        <div class="order-summary-card__head">
+          <h2>Your Banana Leaf</h2>
+          <span id="orderItemCount">0 items</span>
+        </div>
+
+        <div class="order-items-list" id="orderItemsList"></div>
+
+        <div class="order-totals" id="orderTotals">
+          <div class="order-total-line">
+            <span>Subtotal</span>
+            <span id="orderSubtotal">&#8377;0</span>
+          </div>
+          <div class="order-total-line">
+            <span>Packaging / Service</span>
+            <span>&#8377;0</span>
+          </div>
+          <div class="order-total-line order-total-line--grand">
+            <span>Total</span>
+            <span id="orderGrandTotal">&#8377;0</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Order Confirmation Modal -->
+  <div id="orderConfirmedModal" class="modal" aria-hidden="true">
+    <div class="modal__overlay" id="orderConfirmedOverlay"></div>
+    <div class="modal__content">
+      <div class="modal__icon">&#10003;</div>
+      <p class="kicker">Order Confirmed</p>
+      <h2 id="confirmedOrderCode">Ticket Sent</h2>
+      <p>Your pure vegetarian dishes are queued in our kitchen. Thank you for dining with Annapoorna.</p>
+      <div class="modal__summary" id="confirmedOrderDetails"></div>
+      <a href="index.html" class="button button--round close-modal-btn">Return to Home</a>
+    </div>
+  </div>
+
+  <footer class="mega-footer">
+    <div class="mega-footer__wordmark" aria-hidden="true">ANNAPOORNA</div>
+    <div class="mega-footer__copy">
+      <p>&copy; 2026 Tirupur Sree Annapoorna. Pure Vegetarian.</p>
+      <a href="index.html" style="color: var(--gold);">Back to Home &rarr;</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>
