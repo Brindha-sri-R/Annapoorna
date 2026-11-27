@@ -448,8 +448,8 @@ function initForms() {
     });
   }
 
-  // Handle other forms
-  document.querySelectorAll('form:not(.reserve__form):not(#contactPageForm):not(#placeOrderForm)').forEach(form => {
+  // Handle other generic contact forms
+  document.querySelectorAll('form:not(.reserve__form):not(#contactPageForm):not(#placeOrderForm):not(#orderLoginForm):not(#orderRegisterForm)').forEach(form => {
     form.addEventListener('submit', event => {
       event.preventDefault();
       form.classList.add('is-submitted');

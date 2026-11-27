@@ -62,49 +62,119 @@
     </section>
 
     <section class="order-layout">
-      <!-- Left: Customer & Fulfillment Form -->
-      <div class="order-form-card">
-        <h2>Guest &amp; Order Details</h2>
-        <p class="order-form-card__sub">Choose how you would like your meal prepared.</p>
+      <!-- Left: Auth Gate + Customer & Fulfillment Form -->
+      <div class="order-left-col">
+        <!-- Guest Authentication Gate -->
+        <div class="order-auth-card" id="orderAuthCard">
+          <div id="authLoggedOutView">
+            <div class="order-auth-head">
+              <div>
+                <p class="kicker" style="margin-bottom: 4px;">Step 1 &middot; Account Required</p>
+                <h2>Sign In to Place Order</h2>
+              </div>
+              <div class="order-auth-tabs" role="tablist">
+                <button type="button" class="order-auth-tab is-active" data-auth-tab="login">Sign In</button>
+                <button type="button" class="order-auth-tab" data-auth-tab="register">Create Account</button>
+              </div>
+            </div>
 
-        <div class="order-type-group" role="radiogroup" aria-label="Order type">
-          <button type="button" class="order-type-btn is-active" data-order-type="takeaway">Takeaway</button>
-          <button type="button" class="order-type-btn" data-order-type="dine-in">Dine-In</button>
-          <button type="button" class="order-type-btn" data-order-type="delivery">Local Delivery</button>
+            <!-- Login Form -->
+            <form id="orderLoginForm" class="order-auth-form" novalidate>
+              <div class="order-form-grid">
+                <label>
+                  Email Address *
+                  <input type="email" name="email" required placeholder="you@example.com">
+                </label>
+                <label>
+                  Password *
+                  <input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters">
+                </label>
+              </div>
+              <p class="order-feedback" id="loginFeedback" role="alert"></p>
+              <button type="submit" class="order-auth-submit" id="loginSubmitBtn">Sign In &amp; Continue</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="orderRegisterForm" class="order-auth-form is-hidden" novalidate>
+              <div class="order-form-grid">
+                <label>
+                  Full Name *
+                  <input type="text" name="name" required minlength="2" placeholder="e.g. Karthik Sundaram">
+                </label>
+                <label>
+                  Phone Number *
+                  <input type="tel" name="phone" required placeholder="+91 98765 43210">
+                </label>
+                <label>
+                  Email Address *
+                  <input type="email" name="email" required placeholder="you@example.com">
+                </label>
+                <label>
+                  Password *
+                  <input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters">
+                </label>
+              </div>
+              <p class="order-feedback" id="registerFeedback" role="alert"></p>
+              <button type="submit" class="order-auth-submit" id="registerSubmitBtn">Create Account &amp; Continue</button>
+            </form>
+          </div>
+
+          <div id="authLoggedInView" class="is-hidden">
+            <div class="order-auth-verified">
+              <div>
+                <p class="kicker" style="margin-bottom: 2px;">Verified Guest</p>
+                <strong id="authUserDisplay"></strong>
+              </div>
+              <button type="button" class="order-signout-btn" id="orderSignOutBtn">Sign Out</button>
+            </div>
+          </div>
         </div>
 
-        <form id="placeOrderForm">
-          <div class="order-form-grid">
-            <label>
-              Full Name *
-              <input type="text" name="customerName" required placeholder="e.g. Karthik Sundaram">
-            </label>
-            <label>
-              Phone Number *
-              <input type="tel" name="phone" required placeholder="+91 98765 43210">
-            </label>
-            <label>
-              Email Address
-              <input type="email" name="email" placeholder="you@example.com">
-            </label>
-            <label>
-              <span id="addressLabel">Pickup Time / Notes</span>
-              <input type="text" name="addressOrTable" id="addressInput" placeholder="e.g. Ready in 20 mins">
-            </label>
-            <label class="full">
-              Special Kitchen Instructions
-              <textarea name="notes" rows="3" placeholder="Less spice, extra sambar, no onion/garlic, etc."></textarea>
-            </label>
+        <div class="order-form-card" id="orderFormCard">
+          <h2>Guest &amp; Order Details</h2>
+          <p class="order-form-card__sub" id="orderFormSub">Sign in above to unlock order placement.</p>
+
+          <div class="order-type-group" role="radiogroup" aria-label="Order type">
+            <button type="button" class="order-type-btn is-active" data-order-type="takeaway">Takeaway</button>
+            <button type="button" class="order-type-btn" data-order-type="dine-in">Dine-In</button>
+            <button type="button" class="order-type-btn" data-order-type="delivery">Local Delivery</button>
           </div>
 
-          <div class="order-demo-note">
-            <strong>Pay at Counter / Upon Delivery:</strong> No online card payment is charged here. Submitting sends your order ticket directly to our backend for kitchen confirmation.
-          </div>
+          <form id="placeOrderForm" novalidate>
+            <fieldset id="orderFormFieldset" disabled style="border: none; padding: 0; margin: 0;">
+              <div class="order-form-grid">
+                <label>
+                  Full Name *
+                  <input type="text" name="customerName" id="orderCustomerName" required placeholder="e.g. Karthik Sundaram">
+                </label>
+                <label>
+                  Phone Number *
+                  <input type="tel" name="phone" id="orderPhone" required placeholder="+91 98765 43210">
+                </label>
+                <label>
+                  Email Address
+                  <input type="email" name="email" id="orderEmail" placeholder="you@example.com">
+                </label>
+                <label>
+                  <span id="addressLabel">Pickup Time / Notes</span>
+                  <input type="text" name="addressOrTable" id="addressInput" placeholder="e.g. Ready in 20 mins">
+                </label>
+                <label class="full">
+                  Special Kitchen Instructions
+                  <textarea name="notes" rows="3" placeholder="Less spice, extra sambar, no onion/garlic, etc."></textarea>
+                </label>
+              </div>
 
-          <p class="order-feedback" id="orderFeedback" role="alert"></p>
+              <div class="order-demo-note">
+                <strong>Pay at Counter / Upon Delivery:</strong> No online card payment is charged here. Submitting sends your authenticated order ticket directly to our kitchen.
+              </div>
 
-          <button type="submit" class="btn-gold order-submit-btn" id="confirmOrderBtn">Confirm Order</button>
-        </form>
+              <p class="order-feedback" id="orderFeedback" role="alert"></p>
+
+              <button type="submit" class="btn-gold order-submit-btn" id="confirmOrderBtn">Sign In to Confirm Order</button>
+            </fieldset>
+          </form>
+        </div>
       </div>
 
       <!-- Right: Sticky Order Summary -->

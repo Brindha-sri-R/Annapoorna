@@ -1,5 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const CART_KEY = 'annapoorna_cart';
+  const AUTH_TOKEN_KEY = 'annapoorna_auth_token';
+  const AUTH_USER_KEY = 'annapoorna_auth_user';
   let orderType = 'takeaway';
 
   const QUICK_ITEMS = [
@@ -25,6 +27,206 @@ document.addEventListener('DOMContentLoaded', () => {
     'masala-chai': 'assests/images/masala chai.webp',
     'spiced-buttermilk': 'assests/images/Spiced Buttermilk.webp',
   };
+
+  async function safeFetchJson(url, options = {}) {
+    if (window.location.protocol === 'file:') {
+      throw new Error('Please start the server with "npm run dev" and open http://localhost:3000/order.html.');
+    }
+    const res = await fetch(url, options);
+    const rawText = await res.text();
+    let json = null;
+    try {
+      json = rawText ? JSON.parse(rawText) : {};
+    } catch {
+      throw new Error('Backend API is not responding with JSON. Make sure "npm run dev" is running on this port.');
+    }
+    if (!res.ok || !json.ok) {
+      throw new Error(json.error || `Request failed (${res.status}).`);
+    }
+    return json;
+  }
+
+  function getAuthSession() {
+    try {
+      const token = localStorage.getItem(AUTH_TOKEN_KEY);
+      const user = JSON.parse(localStorage.getItem(AUTH_USER_KEY) || 'null');
+      return token && user ? { token, user } : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveAuthSession(token, user) {
+    localStorage.setItem(AUTH_TOKEN_KEY, token);
+    localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+  }
+
+  function clearAuthSession() {
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    localStorage.removeItem(AUTH_USER_KEY);
+  }
+
+  function syncAuthUI() {
+    const session = getAuthSession();
+    const loggedOutView = document.getElementById('authLoggedOutView');
+    const loggedInView = document.getElementById('authLoggedInView');
+    const userDisplay = document.getElementById('authUserDisplay');
+    const formCard = document.getElementById('orderFormCard');
+    const fieldset = document.getElementById('orderFormFieldset');
+    const subEl = document.getElementById('orderFormSub');
+    const submitBtn = document.getElementById('confirmOrderBtn');
+
+    if (session) {
+      loggedOutView.classList.add('is-hidden');
+      loggedInView.classList.remove('is-hidden');
+      userDisplay.textContent = `${session.user.name} (${session.user.email})`;
+      formCard.classList.remove('is-locked');
+      fieldset.disabled = false;
+      subEl.textContent = 'Choose how you would like your meal prepared.';
+      submitBtn.textContent = 'Confirm Order';
+
+      const nameInput = document.getElementById('orderCustomerName');
+      const phoneInput = document.getElementById('orderPhone');
+      const emailInput = document.getElementById('orderEmail');
+      if (nameInput && !nameInput.value) nameInput.value = session.user.name || '';
+      if (phoneInput && !phoneInput.value) phoneInput.value = session.user.phone || '';
+      if (emailInput && !emailInput.value) emailInput.value = session.user.email || '';
+    } else {
+      loggedOutView.classList.remove('is-hidden');
+      loggedInView.classList.add('is-hidden');
+      formCard.classList.add('is-locked');
+      fieldset.disabled = true;
+      subEl.textContent = 'Sign in above to unlock order placement.';
+      submitBtn.textContent = 'Sign In to Confirm Order';
+    }
+  }
+
+  // Auth Tabs (Login / Register)
+  const authTabs = document.querySelectorAll('.order-auth-tab');
+  const loginForm = document.getElementById('orderLoginForm');
+  const registerForm = document.getElementById('orderRegisterForm');
+  authTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      authTabs.forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      const mode = tab.dataset.authTab;
+      loginForm.classList.toggle('is-hidden', mode !== 'login');
+      registerForm.classList.toggle('is-hidden', mode !== 'register');
+    });
+  });
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('loginFeedback');
+      const btn = document.getElementById('loginSubmitBtn');
+      fb.textContent = '';
+
+      const fd = new FormData(loginForm);
+      const email = String(fd.get('email') || '').trim();
+      const password = String(fd.get('password') || '');
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        fb.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      if (password.length < 6) {
+        fb.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Signing In...';
+      try {
+        const json = await safeFetchJson('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+        saveAuthSession(json.token, json.user);
+        loginForm.reset();
+        syncAuthUI();
+      } catch (err) {
+        fb.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In & Continue';
+      }
+    });
+  }
+
+  if (registerForm) {
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('registerFeedback');
+      const btn = document.getElementById('registerSubmitBtn');
+      fb.textContent = '';
+
+      const fd = new FormData(registerForm);
+      const name = String(fd.get('name') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const password = String(fd.get('password') || '');
+
+      if (name.length < 2) {
+        fb.textContent = 'Please enter your full name (at least 2 characters).';
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 10) {
+        fb.textContent = 'Please enter a valid 10-digit phone number.';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        fb.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      if (password.length < 6) {
+        fb.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Creating Account...';
+      try {
+        const json = await safeFetchJson('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, email, password }),
+        });
+        saveAuthSession(json.token, json.user);
+        registerForm.reset();
+        syncAuthUI();
+      } catch (err) {
+        fb.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Account & Continue';
+      }
+    });
+  }
+
+  const signOutBtn = document.getElementById('orderSignOutBtn');
+  if (signOutBtn) {
+    signOutBtn.addEventListener('click', () => {
+      clearAuthSession();
+      syncAuthUI();
+    });
+  }
+
+  // Ask to log out when navigating away from order.html while signed in
+  document.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:')) return;
+    link.addEventListener('click', () => {
+      const session = getAuthSession();
+      if (session) {
+        const shouldLogout = window.confirm(`You are signed in as ${session.user.name}. Do you want to log out before leaving?`);
+        if (shouldLogout) {
+          clearAuthSession();
+        }
+      }
+    });
+  });
 
   function getCart() {
     try {
@@ -125,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Form submit -> POST /api/orders
+  // Form submit -> POST /api/orders (Strict Auth Required)
   const form = document.getElementById('placeOrderForm');
   const feedback = document.getElementById('orderFeedback');
   const submitBtn = document.getElementById('confirmOrderBtn');
@@ -135,6 +337,13 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       feedback.textContent = '';
 
+      const session = getAuthSession();
+      if (!session) {
+        feedback.textContent = 'Please sign in before placing an order.';
+        syncAuthUI();
+        return;
+      }
+
       const cart = getCart();
       if (!cart.length) {
         feedback.textContent = 'Please add at least one dish to your banana leaf before confirming.';
@@ -142,38 +351,40 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const data = Object.fromEntries(new FormData(form).entries());
+      if (!String(data.customerName || '').trim() || String(data.phone || '').replace(/\D/g, '').length < 10) {
+        feedback.textContent = 'Please enter your full name and a valid 10-digit phone number.';
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending Ticket...';
 
       let orderResult = null;
       try {
-        const res = await fetch('/api/orders', {
+        const json = await safeFetchJson('/api/orders', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${session.token}`,
+          },
           body: JSON.stringify({ ...data, orderType, items: cart }),
         });
-        const json = await res.json();
-        if (!res.ok || !json.ok) {
-          throw new Error(json.error || 'Could not place order.');
-        }
         orderResult = json.order;
       } catch (err) {
-        if (window.location.protocol === 'file:') {
-          orderResult = {
-            orderCode: `ANN-${Math.floor(1000 + Math.random() * 9000)}`,
-            subtotal: cart.reduce((s, i) => s + i.price * i.quantity, 0),
-          };
-        } else {
-          feedback.textContent = err.message;
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Confirm Order';
-          return;
+        if (err.message.toLowerCase().includes('login required') || err.message.toLowerCase().includes('authenticated')) {
+          clearAuthSession();
+          syncAuthUI();
         }
+        feedback.textContent = err.message;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirm Order';
+        return;
       }
 
       saveCart([]);
       renderSummary();
       form.reset();
+      syncAuthUI();
       submitBtn.disabled = false;
       submitBtn.textContent = 'Confirm Order';
 
@@ -195,5 +406,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  syncAuthUI();
   renderSummary();
 });

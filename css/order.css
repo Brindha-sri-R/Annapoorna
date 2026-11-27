@@ -35,6 +35,117 @@
   .order-layout { grid-template-columns: 1fr; }
 }
 
+.order-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Auth Gate Card */
+.order-auth-card {
+  background: var(--panel);
+  border: 1px solid rgba(197, 161, 91, 0.45);
+  border-radius: 20px;
+  padding: clamp(22px, 3.5vw, 32px);
+  box-shadow: 0 12px 30px rgba(23, 62, 44, 0.06);
+}
+.order-auth-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.order-auth-head h2 {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.5vw, 28px);
+  color: #173E2C;
+}
+.order-auth-tabs {
+  display: inline-flex;
+  background: #F5EEDC;
+  border: 1px solid rgba(23, 62, 44, 0.16);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+.order-auth-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #173E2C;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background var(--ease), color var(--ease);
+}
+.order-auth-tab.is-active {
+  background: #173E2C;
+  color: #F5EEDC;
+}
+.order-auth-submit {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 999px;
+  background: #173E2C;
+  border: 1px solid #173E2C;
+  color: #F5EEDC;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+}
+.order-auth-submit:hover:not(:disabled) {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #173E2C;
+}
+.order-auth-verified {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.order-auth-verified strong {
+  font-family: var(--display);
+  font-size: 20px;
+  color: #173E2C;
+}
+.order-signout-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(23, 62, 44, 0.3);
+  color: #173E2C;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.order-signout-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-dim);
+}
+.order-form-card.is-locked {
+  opacity: 0.72;
+}
+.order-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 /* Left: Customer & Order Form Card */
 .order-form-card {
   background: var(--panel);

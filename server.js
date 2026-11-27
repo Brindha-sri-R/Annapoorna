@@ -1,6 +1,8 @@
+require('dotenv').config();
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { connectDb } = require('./backend/config/db');
 const { handleApiRequest } = require('./backend/routes/api');
 
 const PORT = process.env.PORT || 3000;
@@ -46,6 +48,8 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`Annapoorna full-stack server running at http://localhost:${PORT}`);
+connectDb().finally(() => {
+  server.listen(PORT, () => {
+    console.log(`Annapoorna full-stack server running at http://localhost:${PORT}`);
+  });
 });
