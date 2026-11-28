@@ -181,22 +181,32 @@
       });
     });
 
-    // Bottom "Sign up" / "Sign in" mode switch
-    if (switchBtn) {
-      switchBtn.addEventListener('click', () => {
-        const targetMode = switchBtn.dataset.mode || 'register';
-        if (errEl) errEl.textContent = '';
-        const isRegister = targetMode === 'register';
-        if (loginForm) loginForm.classList.toggle('is-hidden', isRegister);
-        if (registerForm) registerForm.classList.toggle('is-hidden', !isRegister);
-        if (titleEl) titleEl.textContent = isRegister ? 'Create account' : 'Sign in';
-        if (subEl) subEl.textContent = isRegister
-          ? 'Create your guest account to place orders at Annapoorna.'
-          : 'Sign in to continue to your Annapoorna banana leaf order.';
-        if (switchPrompt) switchPrompt.textContent = isRegister ? 'Already have an account?' : "Don't have an account?";
+    // Helper to switch between Sign In and Create Account
+    const setAuthMode = (mode) => {
+      if (errEl) errEl.textContent = '';
+      const isRegister = mode === 'register';
+      if (loginForm) loginForm.classList.toggle('is-hidden', isRegister);
+      if (registerForm) registerForm.classList.toggle('is-hidden', !isRegister);
+      if (titleEl) titleEl.textContent = isRegister ? 'Create account' : 'Sign in';
+      if (subEl) subEl.textContent = isRegister
+        ? 'Create your guest account to place orders at Annapoorna.'
+        : 'Sign in to continue to your Annapoorna banana leaf order.';
+      if (switchPrompt) switchPrompt.textContent = isRegister ? 'Already have an account?' : "Don't have an account?";
+      if (switchBtn) {
         switchBtn.textContent = isRegister ? 'Sign in' : 'Sign up';
         switchBtn.dataset.mode = isRegister ? 'login' : 'register';
+      }
+    };
+
+    if (switchBtn) {
+      switchBtn.addEventListener('click', () => {
+        setAuthMode(switchBtn.dataset.mode || 'register');
       });
+    }
+
+    const backToLoginBtn = document.getElementById('authBackToLoginBtn');
+    if (backToLoginBtn) {
+      backToLoginBtn.addEventListener('click', () => setAuthMode('login'));
     }
 
     if (loginForm) {
