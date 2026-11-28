@@ -172,34 +172,106 @@
   <div id="authPopupModal" class="modal" aria-hidden="true" role="dialog" aria-label="Guest Sign In">
     <div class="modal__overlay" id="authPopupOverlay"></div>
     <div class="modal__content auth-modal__card">
-      <button type="button" class="auth-modal__close" id="closeAuthPopup" aria-label="Close sign in">&times;</button>
-      <p class="kicker" style="margin-bottom: 6px;">Guest Account</p>
-      <h2 style="text-align: left; margin-top: 0;">Sign In to Order</h2>
-      <p style="text-align: left; margin-bottom: 18px;">Please sign in or create an account to confirm your order.</p>
+      <div class="auth-split">
+        <div class="auth-split__left">
+          <div class="auth-split__brand">
+            <span class="auth-split__mark">A</span>
+            <span class="auth-split__eyebrow">Pure Vegetarian</span>
+          </div>
+          <div class="auth-split__photo">
+            <img src="assests/images/Banana Leaf Meals.webp" alt="Traditional South Indian banana leaf meal at Annapoorna">
+          </div>
+          <div class="auth-split__pills">
+            <span class="auth-split__pill">South Indian Tiffin</span>
+            <span class="auth-split__pill auth-split__pill--gold">Banana Leaf Meals</span>
+          </div>
+          <p class="auth-split__caption">Sign in to place your freshly prepared vegetarian order for dine-in, takeaway, or local delivery in Tiruppur.</p>
+        </div>
 
-      <div class="auth-modal__tabs" role="tablist">
-        <button type="button" class="auth-modal__tab is-active" data-auth-tab="login">Sign In</button>
-        <button type="button" class="auth-modal__tab" data-auth-tab="register">Create Account</button>
+        <div class="auth-split__right">
+          <button type="button" class="auth-modal__close" id="closeAuthPopup" aria-label="Close sign in">&times;</button>
+          <h2 id="authModalTitle">Sign in</h2>
+          <p class="auth-split__sub" id="authModalSub">Sign in to confirm your Annapoorna banana leaf order.</p>
+
+          <form id="popupLoginForm" class="auth-modal__fields" novalidate>
+            <div>
+              <span class="auth-field__label">Email address</span>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                </span>
+                <input type="email" name="email" required placeholder="you@example.com">
+              </div>
+            </div>
+            <div>
+              <span class="auth-field__label">Password</span>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" name="password" required minlength="6" placeholder="Enter your password">
+                <button type="button" class="auth-pw-toggle" aria-label="Show password">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="auth-modal__submit">Sign In &rarr;</button>
+          </form>
+
+          <form id="popupRegisterForm" class="auth-modal__fields is-hidden" novalidate>
+            <div>
+              <span class="auth-field__label">Full name</span>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input type="text" name="name" required minlength="2" placeholder="e.g. Karthik Sundaram">
+              </div>
+            </div>
+            <div>
+              <span class="auth-field__label">Phone number</span>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <input type="tel" name="phone" required placeholder="+91 98765 43210">
+              </div>
+            </div>
+            <div>
+              <span class="auth-field__label">Email address</span>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                </span>
+                <input type="email" name="email" required placeholder="you@example.com">
+              </div>
+            </div>
+            <div>
+              <span class="auth-field__label">Password</span>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters">
+                <button type="button" class="auth-pw-toggle" aria-label="Show password">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="auth-modal__submit">Create Account &rarr;</button>
+          </form>
+
+          <p class="auth-modal__error" id="authModalError" role="alert"></p>
+
+          <div class="auth-modal__divider">Or continue with</div>
+          <div class="auth-google-slot" id="googleSignInSlot"></div>
+
+          <p class="auth-switch-text">
+            <span id="authSwitchPrompt">Don't have an account?</span>
+            <button type="button" class="auth-switch-btn" id="authSwitchBtn" data-mode="register">Sign up</button>
+          </p>
+        </div>
       </div>
-
-      <form id="popupLoginForm" class="auth-modal__fields" novalidate>
-        <label>Email Address *<input type="email" name="email" required placeholder="you@example.com"></label>
-        <label>Password *<input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters"></label>
-        <button type="submit" class="auth-modal__submit">Sign In &amp; Continue</button>
-      </form>
-
-      <form id="popupRegisterForm" class="auth-modal__fields is-hidden" novalidate>
-        <label>Full Name *<input type="text" name="name" required minlength="2" placeholder="e.g. Karthik Sundaram"></label>
-        <label>Phone Number *<input type="tel" name="phone" required placeholder="+91 98765 43210"></label>
-        <label>Email Address *<input type="email" name="email" required placeholder="you@example.com"></label>
-        <label>Password *<input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters"></label>
-        <button type="submit" class="auth-modal__submit">Create Account &amp; Continue</button>
-      </form>
-
-      <p class="auth-modal__error" id="authModalError" role="alert"></p>
-
-      <div class="auth-modal__divider">or</div>
-      <div class="auth-google-slot" id="googleSignInSlot"></div>
     </div>
   </div>
 
