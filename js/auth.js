@@ -121,8 +121,21 @@
         }, 250);
       }
     } catch {
-      // Google button optional if offline or unconfigured
+      // Keep styled fallback button visible if offline or unconfigured
     }
+  }
+
+  function bindGoogleFallback() {
+    const fbBtn = document.getElementById('googleSignInFallbackBtn');
+    if (!fbBtn) return;
+    fbBtn.addEventListener('click', () => {
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.prompt();
+      } else {
+        const errEl = document.getElementById('authModalError');
+        if (errEl) errEl.textContent = 'Google Sign-In is unavailable right now. Please sign in with email or add VITE_GOOGLE_CLIENT_ID in Vercel.';
+      }
+    });
   }
 
   function openAuthModal({ onSuccess } = {}) {
@@ -281,7 +294,10 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', bindAuthModal);
+  document.addEventListener('DOMContentLoaded', () => {
+    bindAuthModal();
+    bindGoogleFallback();
+  });
 
   window.AnnapoornaAuth = {
     getSession,

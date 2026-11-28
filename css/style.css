@@ -1500,6 +1500,10 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   transform: translateX(-50%) translateY(0);
 }
 
+.is-hidden {
+  display: none !important;
+}
+
 /* Split-Card Auth Popup Modal (Annapoorna Editorial Style) */
 .auth-modal__card {
   text-align: left;
@@ -1733,6 +1737,28 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   display: flex;
   justify-content: center;
   min-height: 44px;
+}
+.auth-google-fallback {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(23, 62, 44, 0.22);
+  background: #FFFDF8;
+  color: #173E2C;
+  font-family: var(--body);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color var(--ease), background var(--ease), transform var(--ease);
+}
+.auth-google-fallback:hover {
+  border-color: var(--gold);
+  background: #F5EEDC;
+  transform: translateY(-1px);
 }
 .auth-switch-text {
   margin: 16px 0 0 !important;
