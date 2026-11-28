@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Place Order | Annapoorna</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description" content="Complete your vegetarian food order from Tirupur Sree Annapoorna for dine-in, takeaway, or local delivery.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,86 +63,28 @@
     </section>
 
     <section class="order-layout">
-      <!-- Left: Auth Gate + Customer & Fulfillment Form -->
+      <!-- Left: Customer & Fulfillment Form -->
       <div class="order-left-col">
-        <!-- Guest Authentication Gate -->
-        <div class="order-auth-card" id="orderAuthCard">
-          <div id="authLoggedOutView">
-            <div class="order-auth-head">
-              <div>
-                <p class="kicker" style="margin-bottom: 4px;">Step 1 &middot; Account Required</p>
-                <h2>Sign In to Place Order</h2>
-              </div>
-              <div class="order-auth-tabs" role="tablist">
-                <button type="button" class="order-auth-tab is-active" data-auth-tab="login">Sign In</button>
-                <button type="button" class="order-auth-tab" data-auth-tab="register">Create Account</button>
-              </div>
+        <div class="order-form-card" id="orderFormCard">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 6px;">
+            <div>
+              <h2>Guest &amp; Order Details</h2>
+              <p class="order-form-card__sub" id="orderFormSub" style="margin-bottom: 0;">Choose how you would like your meal prepared.</p>
             </div>
-
-            <!-- Login Form -->
-            <form id="orderLoginForm" class="order-auth-form" novalidate>
-              <div class="order-form-grid">
-                <label>
-                  Email Address *
-                  <input type="email" name="email" required placeholder="you@example.com">
-                </label>
-                <label>
-                  Password *
-                  <input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters">
-                </label>
-              </div>
-              <p class="order-feedback" id="loginFeedback" role="alert"></p>
-              <button type="submit" class="order-auth-submit" id="loginSubmitBtn">Sign In &amp; Continue</button>
-            </form>
-
-            <!-- Register Form -->
-            <form id="orderRegisterForm" class="order-auth-form is-hidden" novalidate>
-              <div class="order-form-grid">
-                <label>
-                  Full Name *
-                  <input type="text" name="name" required minlength="2" placeholder="e.g. Karthik Sundaram">
-                </label>
-                <label>
-                  Phone Number *
-                  <input type="tel" name="phone" required placeholder="+91 98765 43210">
-                </label>
-                <label>
-                  Email Address *
-                  <input type="email" name="email" required placeholder="you@example.com">
-                </label>
-                <label>
-                  Password *
-                  <input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters">
-                </label>
-              </div>
-              <p class="order-feedback" id="registerFeedback" role="alert"></p>
-              <button type="submit" class="order-auth-submit" id="registerSubmitBtn">Create Account &amp; Continue</button>
-            </form>
-          </div>
-
-          <div id="authLoggedInView" class="is-hidden">
-            <div class="order-auth-verified">
-              <div>
-                <p class="kicker" style="margin-bottom: 2px;">Verified Guest</p>
-                <strong id="authUserDisplay"></strong>
-              </div>
+            <div id="orderGuestBadge" class="is-hidden" style="display: flex; align-items: center; gap: 10px;">
+              <span id="authUserDisplay" style="font-size: 12px; font-weight: 600; color: #173E2C;"></span>
               <button type="button" class="order-signout-btn" id="orderSignOutBtn">Sign Out</button>
             </div>
           </div>
-        </div>
 
-        <div class="order-form-card" id="orderFormCard">
-          <h2>Guest &amp; Order Details</h2>
-          <p class="order-form-card__sub" id="orderFormSub">Sign in above to unlock order placement.</p>
-
-          <div class="order-type-group" role="radiogroup" aria-label="Order type">
+          <div class="order-type-group" role="radiogroup" aria-label="Order type" style="margin-top: 22px;">
             <button type="button" class="order-type-btn is-active" data-order-type="takeaway">Takeaway</button>
             <button type="button" class="order-type-btn" data-order-type="dine-in">Dine-In</button>
             <button type="button" class="order-type-btn" data-order-type="delivery">Local Delivery</button>
           </div>
 
           <form id="placeOrderForm" novalidate>
-            <fieldset id="orderFormFieldset" disabled style="border: none; padding: 0; margin: 0;">
+            <fieldset id="orderFormFieldset" style="border: none; padding: 0; margin: 0;">
               <div class="order-form-grid">
                 <label>
                   Full Name *
@@ -171,7 +114,7 @@
 
               <p class="order-feedback" id="orderFeedback" role="alert"></p>
 
-              <button type="submit" class="btn-gold order-submit-btn" id="confirmOrderBtn">Sign In to Confirm Order</button>
+              <button type="submit" class="btn-gold order-submit-btn" id="confirmOrderBtn">Confirm Order</button>
             </fieldset>
           </form>
         </div>
@@ -225,6 +168,43 @@
     </div>
   </footer>
 
+  <!-- Sign In / Register Popup Modal -->
+  <div id="authPopupModal" class="modal" aria-hidden="true" role="dialog" aria-label="Guest Sign In">
+    <div class="modal__overlay" id="authPopupOverlay"></div>
+    <div class="modal__content auth-modal__card">
+      <button type="button" class="auth-modal__close" id="closeAuthPopup" aria-label="Close sign in">&times;</button>
+      <p class="kicker" style="margin-bottom: 6px;">Guest Account</p>
+      <h2 style="text-align: left; margin-top: 0;">Sign In to Order</h2>
+      <p style="text-align: left; margin-bottom: 18px;">Please sign in or create an account to confirm your order.</p>
+
+      <div class="auth-modal__tabs" role="tablist">
+        <button type="button" class="auth-modal__tab is-active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-modal__tab" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <form id="popupLoginForm" class="auth-modal__fields" novalidate>
+        <label>Email Address *<input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Password *<input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters"></label>
+        <button type="submit" class="auth-modal__submit">Sign In &amp; Continue</button>
+      </form>
+
+      <form id="popupRegisterForm" class="auth-modal__fields is-hidden" novalidate>
+        <label>Full Name *<input type="text" name="name" required minlength="2" placeholder="e.g. Karthik Sundaram"></label>
+        <label>Phone Number *<input type="tel" name="phone" required placeholder="+91 98765 43210"></label>
+        <label>Email Address *<input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Password *<input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters"></label>
+        <button type="submit" class="auth-modal__submit">Create Account &amp; Continue</button>
+      </form>
+
+      <p class="auth-modal__error" id="authModalError" role="alert"></p>
+
+      <div class="auth-modal__divider">or</div>
+      <div class="auth-google-slot" id="googleSignInSlot"></div>
+    </div>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/auth.js"></script>
   <script src="js/script.js"></script>
   <script src="js/order.js"></script>
 </body>

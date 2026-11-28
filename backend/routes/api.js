@@ -51,6 +51,54 @@ async function handleApiRequest(req, res, pathname) {
     });
   }
 
+  if (req.method === 'GET' && pathname === '/api/auth/config') {
+    return sendJson(res, 200, {
+      ok: true,
+      googleClientId: process.env.VITE_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID || '',
+    });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/auth/google') {
+    try {
+      const body = await parseJsonBody(req);
+      const credential = String(body.credential || '').trim();
+      if (!credential) {
+        return sendJson(res, 400, { ok: false, error: 'Missing Google credential.' });
+      }
+
+      const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
+      const info = await verifyRes.json();
+      if (!verifyRes.ok || !info.email || info.email_verified !== 'true') {
+        return sendJson(res, 401, { ok: false, error: 'Could not verify Google account.' });
+      }
+
+      const expectedAud = process.env.VITE_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID || '';
+      if (expectedAud && info.aud !== expectedAud) {
+        return sendJson(res, 401, { ok: false, error: 'Google client mismatch.' });
+      }
+
+      const email = String(info.email).trim().toLowerCase();
+      let user = await findOne(User.collection, { email });
+      if (!user) {
+        user = {
+          id: crypto.randomUUID ? crypto.randomUUID() : `usr_${Date.now()}`,
+          name: String(info.name || email.split('@')[0]).trim(),
+          email,
+          phone: '',
+          provider: 'google',
+          createdAt: new Date().toISOString(),
+        };
+        await insertOne(User.collection, user);
+      }
+
+      const safeUser = { id: user.id, name: user.name, email: user.email, phone: user.phone || '' };
+      const token = User.createToken(safeUser);
+      return sendJson(res, 200, { ok: true, token, user: safeUser });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
   // ── Authentication Routes ──
   if (req.method === 'POST' && pathname === '/api/auth/register') {
     try {

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Annapoorna | Pure Vegetarian Restaurant in Tiruppur</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description" content="Annapoorna is a pure vegetarian restaurant in Tiruppur serving South Indian tiffin, banana leaf meals, filter coffee, sweets, and homestyle classics.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -608,6 +609,43 @@
     </div>
   </div>
 
+  <!-- Sign In / Register Popup Modal -->
+  <div id="authPopupModal" class="modal" aria-hidden="true" role="dialog" aria-label="Guest Sign In">
+    <div class="modal__overlay" id="authPopupOverlay"></div>
+    <div class="modal__content auth-modal__card">
+      <button type="button" class="auth-modal__close" id="closeAuthPopup" aria-label="Close sign in">&times;</button>
+      <p class="kicker" style="margin-bottom: 6px;">Guest Account</p>
+      <h2 style="text-align: left; margin-top: 0;">Sign In to Order</h2>
+      <p style="text-align: left; margin-bottom: 18px;">Please sign in or create an account to proceed with your banana leaf order.</p>
+
+      <div class="auth-modal__tabs" role="tablist">
+        <button type="button" class="auth-modal__tab is-active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-modal__tab" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <form id="popupLoginForm" class="auth-modal__fields" novalidate>
+        <label>Email Address *<input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Password *<input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters"></label>
+        <button type="submit" class="auth-modal__submit">Sign In &amp; Continue</button>
+      </form>
+
+      <form id="popupRegisterForm" class="auth-modal__fields is-hidden" novalidate>
+        <label>Full Name *<input type="text" name="name" required minlength="2" placeholder="e.g. Karthik Sundaram"></label>
+        <label>Phone Number *<input type="tel" name="phone" required placeholder="+91 98765 43210"></label>
+        <label>Email Address *<input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Password *<input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters"></label>
+        <button type="submit" class="auth-modal__submit">Create Account &amp; Continue</button>
+      </form>
+
+      <p class="auth-modal__error" id="authModalError" role="alert"></p>
+
+      <div class="auth-modal__divider">or</div>
+      <div class="auth-google-slot" id="googleSignInSlot"></div>
+    </div>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/auth.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

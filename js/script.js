@@ -444,19 +444,23 @@ function initForms() {
         }
       }
       contactPageForm.reset();
-      alert('Thank you for reaching out! We will contact you soon.');
+      if (window.AnnapoornaAuth) {
+        window.AnnapoornaAuth.showSiteToast('Thank you for reaching out! We will contact you soon.');
+      }
     });
   }
 
   // Handle other generic contact forms
-  document.querySelectorAll('form:not(.reserve__form):not(#contactPageForm):not(#placeOrderForm):not(#orderLoginForm):not(#orderRegisterForm)').forEach(form => {
+  document.querySelectorAll('form:not(.reserve__form):not(#contactPageForm):not(#placeOrderForm):not(#popupLoginForm):not(#popupRegisterForm)').forEach(form => {
     form.addEventListener('submit', event => {
       event.preventDefault();
       form.classList.add('is-submitted');
       window.setTimeout(() => {
         form.classList.remove('is-submitted');
         form.reset();
-        alert('Thank you for reaching out! We will contact you soon.');
+        if (window.AnnapoornaAuth) {
+          window.AnnapoornaAuth.showSiteToast('Thank you for reaching out! We will contact you soon.');
+        }
       }, 900);
     });
   });
@@ -606,10 +610,19 @@ function initCartDrawer() {
     });
   });
 
-  // Navigate to dedicated Place Order page
+  // Navigate to dedicated Place Order page (require Sign In popup first)
   if (checkoutBtn) {
     checkoutBtn.addEventListener('click', () => {
       saveCart();
+      if (window.AnnapoornaAuth && !window.AnnapoornaAuth.getSession()) {
+        closeDrawer();
+        window.AnnapoornaAuth.openAuthModal({
+          onSuccess: () => {
+            window.location.href = 'order.html';
+          },
+        });
+        return;
+      }
       window.location.href = 'order.html';
     });
   }

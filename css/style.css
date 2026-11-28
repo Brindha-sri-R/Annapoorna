@@ -1371,60 +1371,70 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .modal__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(8px);
+  background: rgba(23, 62, 44, 0.72);
+  backdrop-filter: none;
 }
-.modal__card {
+.modal__card,
+.modal__content {
   position: relative;
-  background: radial-gradient(circle at top, rgba(45,106,64,0.08) 0%, var(--panel) 80%);
-  border: 1px solid rgba(216, 173, 87, 0.25);
-  border-radius: 16px;
-  padding: 48px clamp(24px, 6vw, 64px);
-  max-width: 500px;
+  z-index: 2;
+  background: #FAF5EA;
+  border: 1px solid rgba(197, 161, 91, 0.55);
+  border-radius: 20px;
+  padding: clamp(28px, 5vw, 44px);
+  max-width: 480px;
   width: 100%;
   text-align: center;
-  box-shadow: 0 30px 70px rgba(0,0,0,0.85), 0 0 50px rgba(216,173,87,0.06);
-  transform: translateY(30px) scale(0.95);
-  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  color: #173E2C;
+  box-shadow: 0 24px 60px rgba(23, 62, 44, 0.28);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.modal.is-active .modal__card {
+.modal.is-active .modal__card,
+.modal.is-active .modal__content {
   transform: translateY(0) scale(1);
 }
 .modal__icon {
-  width: 64px;
-  height: 64px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
+  background: #173E2C;
   border: 2px solid var(--gold);
   color: var(--gold);
-  font-size: 32px;
+  font-size: 28px;
   display: grid;
   place-items: center;
-  margin: 0 auto 28px;
+  margin: 0 auto 22px;
 }
-.modal__card h2 {
-  font-size: 36px;
-  margin-bottom: 14px;
-  line-height: 1.1;
+.modal__card h2,
+.modal__content h2 {
+  font-size: clamp(26px, 3.6vw, 34px);
+  color: #173E2C;
+  margin: 8px 0 12px;
+  line-height: 1.15;
 }
-.modal__card p {
-  color: var(--muted);
-  margin-bottom: 28px;
+.modal__card p,
+.modal__content p {
+  color: var(--brown);
+  margin-bottom: 22px;
+  font-size: 14px;
+  line-height: 1.65;
 }
 .modal__summary,
 .modal__details {
-  border: 1px dashed rgba(216, 173, 87, 0.35);
-  border-radius: 8px;
-  background: rgba(216, 173, 87, 0.02);
-  padding: 24px;
-  margin: 28px 0;
+  border: 1px solid rgba(23, 62, 44, 0.14);
+  border-radius: 12px;
+  background: #F5EEDC;
+  padding: 18px 20px;
+  margin: 20px 0 24px;
   text-align: left;
 }
 .modal-summary-item {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-size: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(23, 62, 44, 0.1);
   padding-bottom: 8px;
 }
 .modal-summary-item:last-child {
@@ -1433,13 +1443,187 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   padding-bottom: 0;
 }
 .modal-summary-item span:first-child {
-  color: var(--muted);
+  color: var(--brown);
 }
 .modal-summary-item span:last-child {
-  font-weight: 800;
-  color: var(--text);
+  font-weight: 700;
+  color: #173E2C;
 }
 .close-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 999px;
+  background: #173E2C !important;
+  border: 1px solid #173E2C !important;
+  color: #F5EEDC !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
+}
+.close-modal-btn:hover {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: #173E2C !important;
+  transform: translateY(-1px);
+}
+
+/* Custom In-App Toast Notification (Replaces browser alert/confirm) */
+.site-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  z-index: 3000;
+  background: #173E2C;
+  color: #F5EEDC;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 16px 36px rgba(23, 62, 44, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: min(92vw, 520px);
+  text-align: center;
+}
+.site-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Auth Popup Modal */
+.auth-modal__card {
+  text-align: left;
+  max-width: 460px;
+}
+.auth-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 62, 44, 0.22);
+  background: transparent;
+  color: #173E2C;
+  font-size: 20px;
+  line-height: 1;
+}
+.auth-modal__close:hover {
+  background: #173E2C;
+  color: #F5EEDC;
+}
+.auth-modal__tabs {
+  display: inline-flex;
+  background: #F5EEDC;
+  border: 1px solid rgba(23, 62, 44, 0.16);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+.auth-modal__tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #173E2C;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.auth-modal__tab.is-active {
+  background: #173E2C;
+  color: #F5EEDC;
+}
+.auth-modal__fields {
+  display: grid;
+  gap: 14px;
+}
+.auth-modal__fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #173E2C;
+}
+.auth-modal__fields input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(23, 62, 44, 0.22);
+  background: #F5EEDC;
+  color: #173E2C;
+  font-family: var(--body);
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.auth-modal__fields input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.auth-modal__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.auth-modal__divider::before,
+.auth-modal__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(23, 62, 44, 0.14);
+}
+.auth-google-slot {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+.auth-modal__error {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9e2a2b;
+  min-height: 18px;
+}
+.auth-modal__submit {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 999px;
+  background: #173E2C;
+  border: 1px solid #173E2C;
+  color: #F5EEDC;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+.auth-modal__submit:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #173E2C;
+}
   width: 100%;
 }
 

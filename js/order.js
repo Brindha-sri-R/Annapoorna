@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const CART_KEY = 'annapoorna_cart';
-  const AUTH_TOKEN_KEY = 'annapoorna_auth_token';
-  const AUTH_USER_KEY = 'annapoorna_auth_user';
+  const auth = window.AnnapoornaAuth;
   let orderType = 'takeaway';
 
   const QUICK_ITEMS = [
@@ -28,62 +27,14 @@ document.addEventListener('DOMContentLoaded', () => {
     'spiced-buttermilk': 'assests/images/Spiced Buttermilk.webp',
   };
 
-  async function safeFetchJson(url, options = {}) {
-    if (window.location.protocol === 'file:') {
-      throw new Error('Please start the server with "npm run dev" and open http://localhost:3000/order.html.');
-    }
-    const res = await fetch(url, options);
-    const rawText = await res.text();
-    let json = null;
-    try {
-      json = rawText ? JSON.parse(rawText) : {};
-    } catch {
-      throw new Error('Backend API is not responding with JSON. Make sure "npm run dev" is running on this port.');
-    }
-    if (!res.ok || !json.ok) {
-      throw new Error(json.error || `Request failed (${res.status}).`);
-    }
-    return json;
-  }
-
-  function getAuthSession() {
-    try {
-      const token = localStorage.getItem(AUTH_TOKEN_KEY);
-      const user = JSON.parse(localStorage.getItem(AUTH_USER_KEY) || 'null');
-      return token && user ? { token, user } : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function saveAuthSession(token, user) {
-    localStorage.setItem(AUTH_TOKEN_KEY, token);
-    localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
-  }
-
-  function clearAuthSession() {
-    localStorage.removeItem(AUTH_TOKEN_KEY);
-    localStorage.removeItem(AUTH_USER_KEY);
-  }
-
   function syncAuthUI() {
-    const session = getAuthSession();
-    const loggedOutView = document.getElementById('authLoggedOutView');
-    const loggedInView = document.getElementById('authLoggedInView');
+    const session = auth ? auth.getSession() : null;
+    const badge = document.getElementById('orderGuestBadge');
     const userDisplay = document.getElementById('authUserDisplay');
-    const formCard = document.getElementById('orderFormCard');
-    const fieldset = document.getElementById('orderFormFieldset');
-    const subEl = document.getElementById('orderFormSub');
-    const submitBtn = document.getElementById('confirmOrderBtn');
 
     if (session) {
-      loggedOutView.classList.add('is-hidden');
-      loggedInView.classList.remove('is-hidden');
-      userDisplay.textContent = `${session.user.name} (${session.user.email})`;
-      formCard.classList.remove('is-locked');
-      fieldset.disabled = false;
-      subEl.textContent = 'Choose how you would like your meal prepared.';
-      submitBtn.textContent = 'Confirm Order';
+      if (badge) badge.classList.remove('is-hidden');
+      if (userDisplay) userDisplay.textContent = session.user.name;
 
       const nameInput = document.getElementById('orderCustomerName');
       const phoneInput = document.getElementById('orderPhone');
@@ -92,141 +43,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (phoneInput && !phoneInput.value) phoneInput.value = session.user.phone || '';
       if (emailInput && !emailInput.value) emailInput.value = session.user.email || '';
     } else {
-      loggedOutView.classList.remove('is-hidden');
-      loggedInView.classList.add('is-hidden');
-      formCard.classList.add('is-locked');
-      fieldset.disabled = true;
-      subEl.textContent = 'Sign in above to unlock order placement.';
-      submitBtn.textContent = 'Sign In to Confirm Order';
+      if (badge) badge.classList.add('is-hidden');
     }
   }
 
-  // Auth Tabs (Login / Register)
-  const authTabs = document.querySelectorAll('.order-auth-tab');
-  const loginForm = document.getElementById('orderLoginForm');
-  const registerForm = document.getElementById('orderRegisterForm');
-  authTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      authTabs.forEach(t => t.classList.remove('is-active'));
-      tab.classList.add('is-active');
-      const mode = tab.dataset.authTab;
-      loginForm.classList.toggle('is-hidden', mode !== 'login');
-      registerForm.classList.toggle('is-hidden', mode !== 'register');
-    });
-  });
-
-  if (loginForm) {
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fb = document.getElementById('loginFeedback');
-      const btn = document.getElementById('loginSubmitBtn');
-      fb.textContent = '';
-
-      const fd = new FormData(loginForm);
-      const email = String(fd.get('email') || '').trim();
-      const password = String(fd.get('password') || '');
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        fb.textContent = 'Please enter a valid email address.';
-        return;
-      }
-      if (password.length < 6) {
-        fb.textContent = 'Password must be at least 6 characters.';
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'Signing In...';
-      try {
-        const json = await safeFetchJson('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password }),
-        });
-        saveAuthSession(json.token, json.user);
-        loginForm.reset();
-        syncAuthUI();
-      } catch (err) {
-        fb.textContent = err.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Sign In & Continue';
-      }
-    });
-  }
-
-  if (registerForm) {
-    registerForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fb = document.getElementById('registerFeedback');
-      const btn = document.getElementById('registerSubmitBtn');
-      fb.textContent = '';
-
-      const fd = new FormData(registerForm);
-      const name = String(fd.get('name') || '').trim();
-      const phone = String(fd.get('phone') || '').trim();
-      const email = String(fd.get('email') || '').trim();
-      const password = String(fd.get('password') || '');
-
-      if (name.length < 2) {
-        fb.textContent = 'Please enter your full name (at least 2 characters).';
-        return;
-      }
-      if (phone.replace(/\D/g, '').length < 10) {
-        fb.textContent = 'Please enter a valid 10-digit phone number.';
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        fb.textContent = 'Please enter a valid email address.';
-        return;
-      }
-      if (password.length < 6) {
-        fb.textContent = 'Password must be at least 6 characters.';
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'Creating Account...';
-      try {
-        const json = await safeFetchJson('/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, phone, email, password }),
-        });
-        saveAuthSession(json.token, json.user);
-        registerForm.reset();
-        syncAuthUI();
-      } catch (err) {
-        fb.textContent = err.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Create Account & Continue';
-      }
-    });
-  }
-
   const signOutBtn = document.getElementById('orderSignOutBtn');
-  if (signOutBtn) {
+  if (signOutBtn && auth) {
     signOutBtn.addEventListener('click', () => {
-      clearAuthSession();
+      auth.clearSession();
       syncAuthUI();
+      auth.showSiteToast('You have been signed out.');
+      auth.openAuthModal({ onSuccess: syncAuthUI });
     });
   }
-
-  // Ask to log out when navigating away from order.html while signed in
-  document.querySelectorAll('a[href]').forEach(link => {
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:')) return;
-    link.addEventListener('click', () => {
-      const session = getAuthSession();
-      if (session) {
-        const shouldLogout = window.confirm(`You are signed in as ${session.user.name}. Do you want to log out before leaving?`);
-        if (shouldLogout) {
-          clearAuthSession();
-        }
-      }
-    });
-  });
 
   function getCart() {
     try {
@@ -327,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Form submit -> POST /api/orders (Strict Auth Required)
+  // Form submit -> POST /api/orders (Strict Auth Required via separate popup)
   const form = document.getElementById('placeOrderForm');
   const feedback = document.getElementById('orderFeedback');
   const submitBtn = document.getElementById('confirmOrderBtn');
@@ -337,10 +166,11 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       feedback.textContent = '';
 
-      const session = getAuthSession();
+      const session = auth ? auth.getSession() : null;
       if (!session) {
-        feedback.textContent = 'Please sign in before placing an order.';
-        syncAuthUI();
+        if (auth) {
+          auth.openAuthModal({ onSuccess: syncAuthUI });
+        }
         return;
       }
 
@@ -361,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let orderResult = null;
       try {
-        const json = await safeFetchJson('/api/orders', {
+        const json = await auth.safeFetchJson('/api/orders', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -372,8 +202,9 @@ document.addEventListener('DOMContentLoaded', () => {
         orderResult = json.order;
       } catch (err) {
         if (err.message.toLowerCase().includes('login required') || err.message.toLowerCase().includes('authenticated')) {
-          clearAuthSession();
+          auth.clearSession();
           syncAuthUI();
+          auth.openAuthModal({ onSuccess: syncAuthUI });
         }
         feedback.textContent = err.message;
         submitBtn.disabled = false;
@@ -408,4 +239,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   syncAuthUI();
   renderSummary();
+
+  // If user visits order.html without being signed in, show the separate Sign-In popup
+  if (auth && !auth.getSession()) {
+    auth.openAuthModal({ onSuccess: syncAuthUI });
+  }
 });
